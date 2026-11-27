@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal SSO — Satu Gerbang Akses</title>
+    <!-- Menghubungkan file CSS khusus halaman login -->
+    <link rel="stylesheet" href="/css/login.css" />
+  </head>
+  <body class="page-entering">
+    <!-- Lapisan cahaya ambient biru langit, hijau mint, dan soft pink -->
+    <div class="ambient-layer" aria-hidden="true">
+      <div class="orb orb-sky"></div>
+      <div class="orb orb-mint"></div>
+      <div class="orb orb-rose"></div>
+      <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Container utama terbagi dua sisi: visual identitas SSO & kartu login -->
+    <main class="sso-shell">
+      <!-- Panel kiri: narasi visual & status gerbang SSO -->
+      <section class="brand-panel">
+        <div class="brand-badge">
+          <span class="pulse-dot"></span>
+          <span>UNIFIED IDENTITY GATEWAY</span>
+        </div>
+
+        <h1 class="brand-title">
+          Satu Kunci untuk <span class="highlight-mint">Seluruh</span>
+          <span class="highlight-rose">Ekosistem</span>
+        </h1>
+
+        <p class="brand-desc">
+          Masuk sekali lewat gerbang SSO untuk membuka akses ke berbagai
+          aplikasi kelompok tanpa mengetik kredensial berulang kali.
+        </p>
+
+        <div class="feature-pills">
+          <div class="pill">
+            <span class="pill-tag mint">01</span>
+            <span>Autentikasi Terpusat</span>
+          </div>
+          <div class="pill">
+            <span class="pill-tag rose">02</span>
+            <span>Token JWT Terverifikasi</span>
+          </div>
+          <div class="pill">
+            <span class="pill-tag sky">03</span>
+            <span>Transisi Antar Aplikasi</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel kanan: form login interaktif dengan efek kaca -->
+      <section class="auth-panel">
+        <div class="auth-card" id="loginCard">
+          <div class="card-header">
+            <p class="eyebrow">PORTAL LOGIN SSO</p>
+            <h2>Selamat Datang Kembali</h2>
+            <p class="subtitle">
+              Masukkan akunmu untuk masuk ke pusat kendali aplikasi.
+            </p>
+          </div>
+
+          <!-- Area notifikasi status atau pesan kesalahan -->
+          <div class="alert-box" id="alertBox" role="alert"></div>
+
+          <form id="ssoLoginForm" novalidate>
+            <!-- Input username -->
+            <div class="input-group">
+              <label for="username">Username / Identitas Akun</label>
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="username"
+                  name="username"
+                  placeholder=""
+                  autocomplete="username"
+                  required
+                />
+                <span class="focus-line"></span>
+              </div>
+            </div>
+
+            <!-- Input password dengan tombol tampilkan/sembunyikan -->
+            <div class="input-group">
+              <label for="password">Password</label>
+              <div class="input-wrapper password-wrapper">
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  placeholder="Masukkan password akunmu"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-pass-btn"
+                  id="togglePassword"
+                  aria-label="Tampilkan atau sembunyikan password"
+                >
+                  Lihat
+                </button>
+                <span class="focus-line"></span>
+              </div>
+            </div>
+
+            <!-- Tombol submit dengan animasi loading -->
+            <button type="submit" class="btn-submit" id="submitBtn">
+              <span class="btn-text">Masuk ke Portal SSO</span>
+              <span class="btn-loader" id="btnLoader"></span>
+            </button>
+          </form>
+
+          <div class="card-footer">
+            <span>Mode awal: kredensial bebas untuk pengujian alur SSO</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Menghubungkan file JS khusus halaman login -->
+    <script src="/js/login.js"></script>
+  </body>
+</html>

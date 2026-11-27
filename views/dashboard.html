@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard SSO — Pusat Sistem Terintegrasi</title>
+    <link rel="stylesheet" href="/css/dashboard.css" />
+  </head>
+  <body>
+    <!-- Dekorasi cahaya latar belakang -->
+    <div class="bg-glows" aria-hidden="true">
+      <div class="glow glow-blue"></div>
+      <div class="glow glow-green"></div>
+      <div class="glow glow-pink"></div>
+    </div>
+
+    <!-- Navbar atas -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="brand-logo">
+          <span class="logo-mark"></span>
+          <span>SSO <strong>COMMAND</strong></span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#ringkasan">Ringkasan</a>
+          <a href="#daftar-sistem">9 Sistem Kelompok</a>
+          <a href="#alur-token">Alur OTP &amp; Token</a>
+        </nav>
+
+        <div class="user-pill">
+          <span class="avatar-circle" id="userAvatar">H</span>
+          <span class="user-name" id="userNameDisplay">Memuat...</span>
+          <button type="button" class="btn-logout" id="logoutBtn">
+            Keluar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard-main" id="top">
+      <!-- Hero section -->
+      <section class="hero-card" id="ringkasan">
+        <div class="hero-text">
+          <span class="status-chip">
+            <span class="chip-dot"></span>
+            SESI SSO AKTIF • DILINDUNGI OTORISASI GMAIL OTP
+          </span>
+          <h1>
+            Pusat Kendali <span class="text-mint">Aplikasi</span> &amp;
+            <span class="text-rose">Layanan</span>
+          </h1>
+          <p>
+            Pilih salah satu dari 9 sistem kelompok di bawah. Setiap akses
+            sistem dilindungi verifikasi OTP 6 digit yang dikirim langsung ke
+            Gmail pemilik sistem terkait.
+          </p>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-box mint-border">
+            <span class="metric-label">KEAMANAN LAPIS KEDUA</span>
+            <strong class="metric-value">Gmail OTP</strong>
+            <small>Per pemilik sistem</small>
+          </div>
+          <div class="metric-box rose-border">
+            <span class="metric-label">SISTEM TERDAFTAR</span>
+            <strong class="metric-value" id="appCountText">0 Modul</strong>
+            <small>Siap diverifikasi</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- Daftar 9 Sistem -->
+      <section class="apps-section" id="daftar-sistem">
+        <div class="section-heading">
+          <div>
+            <p class="section-eyebrow">EKOSISTEM 9 ANGGOTA KELOMPOK</p>
+            <h2>Pilih Sistem Tujuan</h2>
+          </div>
+          <p class="section-note">
+            Klik kartu sistem untuk meminta kode OTP ke Gmail pemiliknya.
+          </p>
+        </div>
+
+        <div class="apps-grid" id="appsGrid"></div>
+      </section>
+
+      <!-- Strip penjelasan alur baru -->
+      <section class="flow-strip" id="alur-token">
+        <h3>Alur Otorisasi Berlapis di Setiap Sistem</h3>
+        <div class="flow-steps">
+          <div class="flow-item">
+            <span class="step-num">1</span>
+            <p>
+              Klik kartu sistem tujuan; server SSO otomatis mengirim OTP 6 digit
+              ke Gmail pemilik sistem tersebut.
+            </p>
+          </div>
+          <div class="flow-item">
+            <span class="step-num">2</span>
+            <p>
+              Masukkan 6 digit kode OTP pada form verifikasi sebelum batas waktu
+              5 menit berakhir.
+            </p>
+          </div>
+          <div class="flow-item">
+            <span class="step-num">3</span>
+            <p>
+              Setelah OTP cocok, token JWT diterbitkan dan kamu langsung masuk
+              ke dashboard sistem tujuan.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MODAL FORM VERIFIKASI OTP GMAIL -->
+    <div class="otp-modal-backdrop" id="otpModalBackdrop" aria-hidden="true">
+      <div
+        class="otp-modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="otpModalTitle"
+      >
+        <button
+          type="button"
+          class="otp-close-btn"
+          id="closeOtpModal"
+          aria-label="Tutup form OTP"
+        >
+          &times;
+        </button>
+
+        <div class="otp-modal-header">
+          <span class="otp-shield-badge">VERIFIKASI GMAIL PEMILIK SISTEM</span>
+          <h3 id="otpModalTitle">Otorisasi Akses Sistem</h3>
+          <p class="otp-target-info">
+            Sistem: <strong id="otpAppName">-</strong> &bull; Pemilik:
+            <strong id="otpOwnerName">-</strong>
+          </p>
+          <div class="otp-email-pill">
+            <span>OTP dikirim ke:</span>
+            <strong id="otpMaskedEmail">-</strong>
+          </div>
+        </div>
+
+        <!-- Notifikasi status pengiriman atau error OTP -->
+        <div class="otp-alert" id="otpAlertBox" role="alert"></div>
+
+        <!-- Form 6 digit OTP -->
+        <form id="otpVerifyForm" novalidate>
+          <div class="otp-digits-row" id="otpDigitsRow">
+            <input
+              type="text"
+              inputmode="numeric"
+              maxlength="1"
+              class="otp-digit-input"
+              aria-label="Digit 1"
+              required
+            />
+            <input
+              type="text"
+              inputmode="numeric"
+              maxlength="1"
+              class="otp-digit-input"
+              aria-label="Digit 2"
+              required
+            />
+            <input
+              type="text"
+              inputmode="numeric"
+              maxlength="1"
+              class="otp-digit-input"
+              aria-label="Digit 3"
+              required
+            />
+            <input
+              type="text"
+              inputmode="numeric"
+              maxlength="1"
+              class="otp-digit-input"
+              aria-label="Digit 4"
+              required
+            />
+            <input
+              type="text"
+              inputmode="numeric"
+              maxlength="1"
+              class="otp-digit-input"
+              aria-label="Digit 5"
+              required
+            />
+            <input
+              type="text"
+              inputmode="numeric"
+              maxlength="1"
+              class="otp-digit-input"
+              aria-label="Digit 6"
+              required
+            />
+          </div>
+
+          <div class="otp-timer-bar">
+            <span
+              >Sisa waktu berlaku:
+              <strong id="otpCountdown">05:00</strong></span
+            >
+            <button type="button" class="btn-resend-otp" id="resendOtpBtn">
+              Kirim Ulang OTP
+            </button>
+          </div>
+
+          <button type="submit" class="btn-verify-otp" id="verifyOtpBtn">
+            <span class="btn-verify-text">Verifikasi &amp; Buka Sistem</span>
+            <span class="btn-verify-loader"></span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Overlay transisi saat meluncurkan aplikasi tujuan -->
+    <div class="launch-overlay" id="launchOverlay" aria-hidden="true">
+      <div class="launch-card">
+        <div class="spinner-ring"></div>
+        <p class="launch-title" id="launchTargetText">
+          Menyiapkan token akses...
+        </p>
+        <small>Mengarahkan ke sistem tujuan</small>
+      </div>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+  </body>
+</html>
